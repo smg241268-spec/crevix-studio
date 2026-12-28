@@ -213,7 +213,7 @@ async function loadSettings() {
   const [f, dir] = await Promise.all([api(url("_data/settings.json") + "?ref=" + br), api(url("assets") + "?ref=" + br)]);
   settings = { sha: f.sha, data: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0)))) };
   introSha = dir.find(x => x.name === "intro.mp4")?.sha || null; $("noIntro").hidden = !introSha;
-  const d = settings.data; sf.reset(); sf.elements.profile.value = d.profile; sf.elements.mail.value = d.mail;
+  const d = settings.data; sf.reset(); sf.elements.profile.value = d.profile; sf.elements.mail.value = d.mail; sf.elements.google.value = d.google || "";
   sf.elements.facts.value = (d.facts || []).map(f => `${f.name}：${f.value}`).join("\n");
   $("snsRows").replaceChildren(...[...d.sns, { name: "", url: "", note: "" }].map(s => { const r = document.createElement("div"); r.className = "sns-row";
     r.innerHTML = '<label>名前<input data-k="name"></label><label>URL<input data-k="url" type="url" placeholder="https://"></label><label class="wide">ひとこと（なくてもOK）<input data-k="note"></label>';
@@ -227,6 +227,7 @@ sf.onsubmit = e => { e.preventDefault(); run(async () => {
   d.sns = [...$("snsRows").children].map(r => ({ name: r.querySelector("[data-k=name]").value.trim(), url: r.querySelector("[data-k=url]").value.trim(), note: r.querySelector("[data-k=note]").value.trim() })).filter(s => s.name);
   d.profile = sf.elements.profile.value.trim().replace(/\r\n/g, "\n"); d.mail = sf.elements.mail.value.trim();
   d.facts = sf.elements.facts.value.split(/\r?\n/).map(l => l.match(/^\s*([^：:]+)[：:]\s*(.+?)\s*$/)).filter(Boolean).map(m => ({ name: m[1].trim(), value: m[2] }));
+  const code = sf.elements.google.value.trim(); d.google = (code.match(/content=["']([^"']+)/) || [, code])[1];
   if (face) { const p = `assets/img/face-${stamp().file}.jpg`; await put(p, await shrink(face), "自己紹介の絵を変更"); d.face = "/" + p; }
   if (intro) introSha = await put("assets/intro.mp4", intro, "トップ動画を変更", introSha);
   settings.sha = await put("_data/settings.json", JSON.stringify(d, null, 2) + "\n", "設定を変更", settings.sha); settings.data = d;
