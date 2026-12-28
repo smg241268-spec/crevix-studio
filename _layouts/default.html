@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" data-base="{{ site.baseurl }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }}｜{% endif %}{{ site.title }}</title>
+<meta name="description" content="{% if page.layout == "post" %}{{ page.content | strip_html | strip_newlines | truncate: 100 | escape }}{% else %}{{ site.description }}{% endif %}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:image" content="{{ "/assets/img/desk-scene.webp" | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{% if page.noindex %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="{{ "/assets/img/icon.svg" | relative_url }}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ "/assets/style.css" | relative_url }}?v={{ site.time | date: "%s" }}">
+<script>document.documentElement.classList.add("js"{% if site.data.settings.motion %},"motion"{% endif %})</script>
+<script src="{{ "/assets/site.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>{% if page.nav == "manage" %}
+<script src="{{ "/assets/manage.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>{% endif %}
+</head>
+<body>
+{% include defs.html %}
+<header>
+  <a href="{{ "/" | relative_url }}" class="brand">Crevix Studio / ユア</a>
+  <nav aria-label="メニュー">
+    <a href="{{ "/blog/" | relative_url }}"{% if page.nav == "blog" %} aria-current="page"{% endif %}>ブログ</a>
+    <a href="{{ "/works/" | relative_url }}"{% if page.nav == "works" %} aria-current="page"{% endif %}>作品</a>
+    <a href="{{ "/about/" | relative_url }}"{% if page.nav == "about" %} aria-current="page"{% endif %}>自己紹介</a>
+    <a href="{{ "/contact/" | relative_url }}"{% if page.nav == "contact" %} aria-current="page"{% endif %}>お問い合わせ</a>
+  </nav>
+  {% assign b = site.data.settings.bgm %}<button id="bgmToggle" class="bgm drawn" type="button" aria-pressed="false" data-file="{{ b.file | prepend: "/assets/" | relative_url }}" data-start="{{ b.start }}" data-length="{{ b.length }}" data-volume="{{ b.volume }}">BGM OFF</button>
+</header>
+<main class="p-{{ page.nav | default: "home" }}">
+{{ content }}
+</main>
+<footer>
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
+  <div>{% include sns.html short=true %}<p>&copy; {{ site.time | date: "%Y" }} Crevix Studio / ユア</p></div>
+</footer>
+<svg id="wipe" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 12L110 4"/><path pathLength="1" d="M110 30L-10 38"/><path pathLength="1" d="M-10 62L110 54"/><path pathLength="1" d="M110 80L-10 90"/></svg>
+</body>
+</html>

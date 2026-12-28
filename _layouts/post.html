@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<section class="page c-blog"><article class="in article">
+  <div class="sheet drawn">
+    <p class="meta"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y.%m.%d" }}</time><span>{{ page.tag | escape }}</span></p>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="prose">{{ content }}</div>
+  </div>
+  <p class="back"><a href="{{ "/blog/" | relative_url }}">ブログ一覧へ戻る</a></p>
+</article></section>

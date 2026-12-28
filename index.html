@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<div id="top" class="hero">
+  <div class="petals" aria-hidden="true"><i style="--x:8%;--y:12%;--d:0s;--w:15s;--s:1;--p:#fff"></i><i style="--x:24%;--y:-4%;--d:-6s;--w:18s;--s:0.7;--p:#ffc38a"></i><i style="--x:41%;--y:20%;--d:-11s;--w:16s;--s:0.9;--p:#cfdcff"></i><i style="--x:55%;--y:-6%;--d:-3s;--w:20s;--s:1.1;--p:#fff"></i><i style="--x:68%;--y:8%;--d:-13s;--w:17s;--s:0.7;--p:#ffe08a"></i><i style="--x:80%;--y:26%;--d:-8s;--w:19s;--s:0.9;--p:#fff"></i><i style="--x:92%;--y:2%;--d:-15s;--w:16s;--s:0.8;--p:#cfdcff"></i></div>
+  <div class="title">
+    <svg viewBox="0 0 600 280" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M26 42C176 20 372 40 552 14"/><path pathLength="1" d="M6 73C156 51 390 71 570 45"/><path pathLength="1" d="M10 101C160 79 392 99 572 73"/><path pathLength="1" d="M8 127C158 105 384 125 564 99"/><path pathLength="1" d="M30 156C180 134 401 154 581 128"/><path pathLength="1" d="M19 179C169 157 370 177 550 151"/><path pathLength="1" d="M56 210C206 188 394 208 574 182"/><path pathLength="1" d="M27 240C177 218 402 238 582 212"/><path pathLength="1" d="M22 263C172 241 398 261 578 235"/></svg>
+    <h1>Crevix Studio / ユア</h1>
+    <p>日頃の発散と挑戦を、<wbr>気ままに展示する<wbr>小さなアトリエ。</p>
+    <a href="{{ "/blog/" | relative_url }}" class="btn drawn">ブログを読む</a>{% for f in site.static_files %}{% if f.path == "/assets/intro.mp4" %} <button class="ghost" type="button" id="introAgain">動画を見る</button>{% endif %}{% endfor %}
+  </div>
+{% for f in site.static_files %}{% if f.path == "/assets/intro.mp4" %}  <div id="intro"><div class="film"><video muted playsinline preload="none" poster="{{ "/assets/img/intro-poster.jpg" | relative_url }}" src="{{ f.path | relative_url }}"></video><button class="btn drawn" type="button" id="introPlay" hidden>タップして動画を見る</button></div><button class="btn drawn" type="button" id="introSkip">動画をスキップ</button></div>
+{% endif %}{% endfor %}</div>
+
+<section class="c-blog" id="new">
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
+  <div class="in">
+    {% include head-title.html tag="h2" title="新しい記事" %}
+    {% if site.posts.size > 0 %}{% include post-list.html posts=site.posts limit=3 %}
+    <p class="more"><a href="{{ "/blog/" | relative_url }}">記事をすべて見る</a></p>{% else %}{% include none-blog.html %}{% endif %}
+  </div>
+</section>
+{% if site.works.size > 0 %}<section class="c-works">
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
+  <div class="in">
+    {% include head-title.html tag="h2" title="新しい作品" %}
+    {% include work-list.html limit=3 %}
+    <p class="more"><a href="{{ "/works/" | relative_url }}">作品をすべて見る</a></p>
+  </div>
+</section>{% endif %}
+<section class="c-about">
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
+  <div class="in teaser">
+    <img class="face" src="{{ site.data.settings.face | relative_url }}" alt="ユアのイラスト" loading="lazy">
+    <div><h2>書いている人：ユア</h2><p>デザインやIT、イラストに挑戦中の大学生です。</p>
+    <a class="btn drawn" href="{{ "/about/" | relative_url }}">自己紹介を読む</a></div>
+  </div>
+</section>

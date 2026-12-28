@@ -1,0 +1,22 @@
+---
+layout: default
+title: 自己紹介
+nav: about
+---
+{% assign st = site.data.settings %}<section class="page c-about"><div class="in">
+{% include head-title.html title="自己紹介" %}
+<div class="me">
+  <div class="side">
+    <div class="photo drawn"><span class="tape"></span><img src="{{ st.face | relative_url }}" alt="ユアのイラスト"></div>
+    {% include sns.html %}
+  </div>
+  <div class="facts drawn">
+    <h2>ユア</h2>
+    {% assign paras = st.profile | split: "
+
+" %}{% for t in paras %}<p>{{ t | escape | newline_to_br }}</p>{% endfor %}
+    {% if st.facts.size > 0 %}<h3>プロフィール</h3>
+    <dl>{% for f in st.facts %}<div><dt>{{ f.name | escape }}</dt><dd>{{ f.value | escape }}</dd></div>{% endfor %}</dl>{% endif %}
+  </div>
+</div>
+</div></section>

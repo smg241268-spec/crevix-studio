@@ -1,0 +1,25 @@
+---
+layout: default
+title: お問い合わせ
+nav: contact
+---
+<section class="page c-contact"><div class="in">
+{% include head-title.html title="お問い合わせ" text="ご感想やご相談など、お気軽にどうぞ。" %}
+<div class="desk">
+      <form id="mailForm" class="drawn">
+        <label>お名前<input name="name" autocomplete="name" required></label>
+        <label>種類
+          <select name="kind"><option>感想</option><option>相談</option><option>その他</option></select>
+        </label>
+        <label>内容<textarea name="body" required></textarea></label>
+        <button class="btn drawn" type="submit">メールを作成する</button>
+        <p id="formNote" role="status"></p>
+      </form>
+      <div class="direct">
+        <h2>直接メールを送る</h2>
+        <a id="mailLink" href="mailto:{{ site.data.settings.mail }}">{{ site.data.settings.mail }}</a><br>
+        <button class="ghost" type="button" id="copyMail">アドレスをコピー</button>
+        {% include sns.html %}
+      </div>
+    </div>
+</div></section>

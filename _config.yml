@@ -1,0 +1,17 @@
+title: Crevix Studio / ユア
+description: デザイン・IT・イラストへの挑戦を記録する、ユアの小さなアトリエ。
+lang: ja
+timezone: Asia/Tokyo
+future: true
+url: "https://smg241268-spec.github.io"
+baseurl: "/crevix-studio"      # リポジトリ名を変えたら、ここも同じ名前にします
+repo: smg241268-spec/crevix-studio
+branch: main
+permalink: /blog/:year-:month-:day-:title/
+collections:
+  works:
+    output: false
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, nav: blog }
+exclude: [README.md]

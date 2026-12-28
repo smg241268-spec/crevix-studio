@@ -1,0 +1,10 @@
+---
+layout: default
+title: ブログ
+nav: blog
+---
+<section class="page c-blog"><div class="in">
+{% include head-title.html title="ブログ" text="日々の挑戦やメモを書いています。" %}
+{% if site.posts.size > 0 %}<div class="filters" id="filters"></div>
+{% include post-list.html posts=site.posts limit=1000 %}{% else %}{% include none-blog.html %}{% endif %}
+</div></section>

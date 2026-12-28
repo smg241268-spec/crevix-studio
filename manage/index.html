@@ -1,0 +1,62 @@
+---
+layout: default
+title: 管理画面
+nav: manage
+noindex: true
+---
+<section class="page c-contact"><div class="in" id="app" data-repo="{{ site.repo }}" data-branch="{{ site.branch }}">
+{% include head-title.html title="管理画面" %}
+
+<form class="panel drawn" id="login" hidden>
+  <h2>はじめに1回だけの準備</h2>
+  <p>この端末からサイトを更新するための「鍵」をGitHubで作ります。</p>
+  <ol>
+    <li><a id="keyLink" target="_blank" rel="noopener">GitHubの鍵を作る画面</a>を開きます。</li>
+    <li>「Repository access」で「Only select repositories」を選び、<b id="repoName"></b> だけを選びます。</li>
+    <li>「Permissions」の「Contents」が「Read and write」になっているか確かめます。</li>
+    <li>「Generate token」を押し、出てきた文字をコピーして下に貼ります。</li>
+  </ol>
+  <label>鍵<input type="password" id="key" autocomplete="off" required></label>
+  <p>鍵はこの端末のブラウザにだけ保存されます。人に見せたり、チャットに貼ったりしないでください。</p>
+  <button class="btn drawn" type="submit">はじめる</button>
+</form>
+
+<div id="desk" hidden>
+  <div class="tabs"><button type="button" data-tab="post">記事を書く</button><button type="button" data-tab="work">作品をのせる</button><button type="button" data-tab="list">直す・消す</button><button type="button" data-tab="set">サイトの設定</button></div>
+
+  <form class="panel drawn" data-panel="post" id="postForm">
+    <label>タイトル<input class="title-in" name="title" required></label>
+    <label>タグ<input name="tag" list="tags"></label>
+    <datalist id="tags"><option>雑記<option>イラスト<option>デザイン<option>IT</datalist>
+    <div class="tools" role="toolbar" aria-label="本文の書式"><button type="button" data-cmd="h2">見出し</button><button type="button" data-cmd="p">ふつう</button><button type="button" data-cmd="bold"><b>太字</b></button><button type="button" data-cmd="ul">箇条書き</button><button type="button" data-cmd="link">リンク</button><button type="button" data-cmd="img">画像</button></div>
+    <input type="file" id="bodyImg" accept="image/*" hidden>
+    <div id="body" class="prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文"></div>
+    <div class="acts"><button class="btn drawn" type="submit">公開する</button><button class="ghost" type="button" data-clear="post">書きかけを消す</button></div>
+  </form>
+
+  <form class="panel drawn" data-panel="work" id="workForm">
+    <label>画像<input type="file" name="file" accept="image/*"></label>
+    <img class="shot" id="workShot" alt="選んだ画像" hidden>
+    <label>タイトル<input name="title" required></label>
+    <label>ひとこと説明<textarea name="note" rows="4"></textarea></label>
+    <div class="acts"><button class="btn drawn" type="submit">公開する</button><button class="ghost" type="button" data-clear="work">入力を消す</button></div>
+  </form>
+
+  <div class="panel drawn" data-panel="list"><h2>記事</h2><div id="posts"></div><h2 style="margin-top:34px">作品</h2><div id="works"></div></div>
+
+  <div data-panel="set">
+  <form class="panel drawn" id="setForm">
+    <h2>SNS</h2><p>URLが空のものは、サイトに表示されません。</p>
+    <div id="snsRows"></div>
+    <h2>自己紹介</h2>
+    <label>文章<textarea name="profile" rows="7"></textarea></label>
+    <label>プロフィール（1行に1つ、「出身：徳島」のように書きます）<textarea name="facts" rows="8"></textarea></label>
+    <label>絵を替える<input type="file" name="face" accept="image/*"></label>
+    <h2>そのほか</h2>
+    <label>お問い合わせ用メールアドレス<input type="email" name="mail" required></label>
+    <label>トップで最初に流す動画（MP4、30MBまで）<input type="file" name="intro" accept="video/mp4"></label>
+    <div class="acts"><button class="btn drawn" type="submit">保存する</button><button class="ghost" type="button" id="noIntro" hidden>トップ動画を外す</button><button class="ghost" type="button" id="logout">この端末から鍵を消す</button></div>
+  </form></div>
+</div>
+<p id="say" role="status" hidden></p>
+</div></section>

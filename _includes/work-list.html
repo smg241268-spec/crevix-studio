@@ -1,0 +1,5 @@
+{% assign list = site.works | sort: "date" | reverse %}<div class="works">
+{% for w in list limit: include.limit %}{% capture img %}/assets/works/{{ w.image }}{% endcapture %}<article class="work">
+  <a class="pic drawn" href="{{ w.link | default: img | relative_url }}"{% if w.link %} target="_blank" rel="noopener"{% else %} data-full{% endif %}><img src="{{ img | relative_url }}" alt="{{ w.title | escape }}" loading="lazy"></a>
+  <h2>{{ w.title | escape }}</h2>{{ w.content | markdownify }}</article>
+{% endfor %}</div>
