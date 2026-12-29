@@ -1,0 +1,15 @@
+---
+layout: default
+title: 製品一覧
+nav: products
+description: Crevix Studioのユアが作ったアプリ・ツールの一覧です。
+---
+{% comment %} 製品を増やすときは _data/products.json に足します {% endcomment %}<section class="page c-blog"><div class="in">
+{% include head-title.html title="製品一覧" text="ユアが作ったアプリやツールです。" %}
+<div class="products">{% for p in site.data.products %}<article class="product-card drawn">
+  <a href="{{ p.page | relative_url }}"><img src="{{ p.image | relative_url }}" alt="{{ p.name | escape }}" width="1344" height="756"></a>
+  <div><h2>{{ p.name | escape }}</h2><p>{{ p.text | escape }}</p>
+  <p class="links"><a class="btn drawn" href="{{ p.page | relative_url }}">くわしく見る</a><a href="{{ p.app }}" target="_blank" rel="noopener">アプリを開く</a></p></div>
+</article>{% endfor %}</div>
+{% assign ap = site.posts | where: "tag", "アプリ" %}{% if ap.size > 0 %}<div class="others"><h2>製品の記事</h2><ul>{% for p in ap %}<li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>{% endfor %}</ul></div>{% endif %}
+</div></section>

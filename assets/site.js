@@ -133,6 +133,13 @@ document.addEventListener("click", e => {
 });
 addEventListener("popstate", () => go(location.href, false));
 
+// ===== スマホの下の広告（×で閉じたら、そのタブでは出さない） =====
+const ad = $("sideAd");
+if (ad) {
+  try { ad.hidden = !!sessionStorage.adClosed && innerWidth < 1000; } catch {}
+  $("sideAdClose").onclick = () => { ad.hidden = true; try { sessionStorage.adClosed = 1; } catch {} };
+}
+
 // ===== BGM =====
 const btn = $("bgmToggle"), B = { file: btn.dataset.file, start: +btn.dataset.start, length: +btn.dataset.length, volume: +btn.dataset.volume };
 let bgm = null, on = false;

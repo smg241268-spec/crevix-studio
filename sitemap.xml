@@ -2,6 +2,6 @@
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% assign paths = "/,/blog/,/works/,/sekkeisho/,/about/,/contact/" | split: "," %}{% for p in paths %}<url><loc>{{ p | absolute_url }}</loc></url>
+{% assign paths = "/,/blog/,/works/,/products/,/sekkeisho/,/about/,/contact/" | split: "," %}{% for p in paths %}<url><loc>{{ p | absolute_url }}</loc></url>
 {% endfor %}{% for p in site.posts %}<url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ p.date | date: "%Y-%m-%d" }}</lastmod></url>
 {% endfor %}</urlset>
