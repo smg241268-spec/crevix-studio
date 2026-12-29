@@ -1,5 +1,5 @@
 <div class="posts">
 {% for p in include.posts limit: include.limit %}<a class="post drawn" href="{{ p.url | relative_url }}" data-tag="{{ p.tag | escape }}">
-  <small><time datetime="{{ p.date | date: "%Y-%m-%d" }}">{{ p.date | date: "%Y.%m.%d" }}</time><span>{{ p.tag | escape }}</span></small>
+  {% if p.content contains "<img " %}{% assign im = p.content | split: "<img " %}{% assign im = im[1] | split: 'src="' %}{% assign im = im[1] | split: '"' | first %}<img class="thumb" src="{{ im }}" alt="" loading="lazy">{% endif %}<small><time datetime="{{ p.date | date: "%Y-%m-%d" }}">{{ p.date | date: "%Y.%m.%d" }}</time><span>{{ p.tag | escape }}</span></small>
   <h2>{{ p.title | escape }}</h2><p>{{ p.content | replace: "</p>", " " | replace: "</h2>", " " | strip_html | strip_newlines | truncate: 70 }}</p></a>
 {% endfor %}</div>
