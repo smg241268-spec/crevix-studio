@@ -70,7 +70,9 @@ function setupIntro() {
     try { sessionStorage.intro = 1; } catch {}
   };
   const run = () => { const p = v.play(); if (p) p.catch(() => { if (isOn()) play.hidden = false; }); };
-  const start = () => {
+  const full = v.getAttribute("src"), short = v.dataset.short || full; // 自動で流すのは短い版
+  const start = src => {
+    if (v.getAttribute("src") !== src) v.src = src;
     play.hidden = true; box.classList.remove("ready"); box.classList.add("on"); hero.classList.add("filming");
     v.muted = true; v.preload = "auto";
     if (v.currentTime > 0) v.currentTime = 0;
@@ -91,8 +93,8 @@ function setupIntro() {
   v.onended = close;
   v.onclick = play.onclick = wake;
   $("introSkip").onclick = close;
-  $("introAgain").onclick = () => { scrollTo({ top: 0 }); start(); };
-  if (!seen && !calm) start(); else box.classList.remove("on");
+  $("introAgain").onclick = () => { scrollTo({ top: 0 }); start(full); };
+  if (!seen && !calm) start(short); else box.classList.remove("on");
 }
 
 // ===== ページ移動（BGMを止めずに中身だけ入れ替え、クレヨンの線で切り替え） =====

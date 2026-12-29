@@ -18,7 +18,8 @@
 <link rel="icon" href="{{ "/assets/img/icon.svg" | relative_url }}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Yusei+Magic&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{{ "/assets/style.css" | relative_url }}?v={{ site.time | date: "%s" }}">
 <script>document.documentElement.classList.add("js"{% if site.data.settings.motion %},"motion"{% endif %})</script>
 <script src="{{ "/assets/site.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>{% if page.nav == "manage" %}
