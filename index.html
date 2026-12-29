@@ -9,7 +9,8 @@ layout: default
     <p>日頃の発散と挑戦を、<wbr>気ままに展示する<wbr>小さなアトリエ。</p>
     <a href="{{ "/blog/" | relative_url }}" class="btn drawn">ブログを読む</a>{% for f in site.static_files %}{% if f.path == "/assets/intro.mp4" %} <button class="ghost" type="button" id="introAgain">動画を見る</button>{% endif %}{% endfor %}
   </div>
-{% for f in site.static_files %}{% if f.path == "/assets/intro.mp4" %}  <div id="intro"><div class="film"><video muted playsinline preload="none" src="{{ f.path | relative_url }}"></video><button class="btn drawn" type="button" id="introPlay" hidden>タップして動画を見る</button></div><button class="btn drawn" type="button" id="introSkip">動画をスキップ</button></div>
+{% for f in site.static_files %}{% if f.path == "/assets/intro.mp4" %}  <div id="intro"><div class="film"><p class="loading" role="status">よみこみ中<svg class="pen" viewBox="0 0 210 18" aria-hidden="true"><path pathLength="1" d="M5 11C50 4 90 13 130 7S190 8 205 5"/></svg></p><video muted playsinline preload="none" src="{{ f.path | relative_url }}"></video><button class="btn drawn" type="button" id="introPlay" hidden>タップして動画を見る</button></div><button class="btn drawn" type="button" id="introSkip">動画をスキップ</button></div>
+  <script>try{if(!sessionStorage.intro&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.getElementById("intro").classList.add("on")}catch(e){}</script>
 {% endif %}{% endfor %}</div>
 
 <section class="c-blog" id="new">

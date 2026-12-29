@@ -39,7 +39,7 @@ nav a:hover{text-decoration:underline wavy var(--orange) 2px;text-underline-offs
 .title p{margin:8px 0 18px;word-break:keep-all;font-size:1.08rem}
 .btn{display:inline-block;padding:8px 26px;border:0;background:var(--blonde) url(img/crayon.webp) 0 0/420px;border-radius:var(--wob);text-decoration:none;cursor:pointer}
 .btn:hover{background-color:#ffc861}
-#intro{position:absolute;inset:56px 0 0;background:#f3efe2;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
+#intro{position:fixed;inset:0;z-index:20;background:#f3efe2;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
 #intro.on{opacity:1;visibility:visible;transition:none}
 /* 動画の間は、後ろに隠れているものを描かない */
 .filming .title,.filming .petals{visibility:hidden}
@@ -47,8 +47,15 @@ nav a:hover{text-decoration:underline wavy var(--orange) 2px;text-underline-offs
 .film{position:relative;width:100%;height:100%}
 .film video{display:block;width:100%;height:100%;object-fit:contain}
 #intro .btn{position:absolute}
-#introSkip{right:24px;bottom:58px}
-#introPlay{left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.25rem;padding:12px 40px}
+#introSkip{right:24px;bottom:24px}
+body:has(#intro.on){overflow:hidden}
+/* 動画が始まるまでの「よみこみ中」 */
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;padding:8px 22px;font-family:var(--hand);font-weight:400;font-size:1.5rem;text-align:center;white-space:nowrap;background:var(--paper);border-radius:var(--wob);pointer-events:none}
+.loading svg{display:block;width:150px;height:13px;stroke:var(--orange);stroke-width:7}
+.loading path{stroke-dasharray:1.1;animation:scribble 1.3s ease-in-out infinite}
+@keyframes scribble{0%{stroke-dashoffset:1.1}55%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-1.1}}
+#intro video{opacity:0;transition:opacity .4s}#intro.ready video{opacity:1}#intro.ready .loading,.film:has(#introPlay:not([hidden])) .loading{display:none}
+#introPlay{left:50%;top:50%;transform:translate(-50%,-50%);font-size:1.25rem;padding:12px 28px;white-space:nowrap}
 /* 縦長の画面：机の絵の上に、額に入れた絵のように置く */
 @media(max-aspect-ratio:1/1){
   #intro{background:url(img/desk-scene-sp.webp) 50% 100%/cover;display:flex;align-items:center;justify-content:center;padding-bottom:26vh}
@@ -229,7 +236,6 @@ footer .sns{margin:0 0 8px;justify-content:center}
   .bgm{padding:0 12px;min-width:104px;font-size:.92rem}
   .hero{background:#7fb0e4 url(img/desk-scene-sp.webp) 50% 100%/cover}
   section{background-size:760px,600px}
-  #intro{top:86px}
   .title{top:112px;width:calc(100vw - 28px);padding:34px 34px 38px}.title p{font-size:1rem;margin:4px 0 12px}
   .in{padding:22px 16px 56px}
   footer{height:190px;background-size:640px,600px}

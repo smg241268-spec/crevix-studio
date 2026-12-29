@@ -62,16 +62,16 @@ function setupIntro() {
   clearInterval(introTimer);
   if (!box) return;
   const v = box.querySelector("video"), play = $("introPlay"), hero = $("top");
-  let seen = false, auto = false, last = 0, still = 0;
+  let seen = false, last = 0, still = 0;
   try { seen = !!sessionStorage.intro; } catch {}
   const isOn = () => box.classList.contains("on");
-  const close = go => {
+  const close = () => {
     clearInterval(introTimer); box.classList.remove("on"); hero.classList.remove("filming"); v.pause();
-    if (go && auto && scrollY < innerHeight / 3) $("new").scrollIntoView();
+    try { sessionStorage.intro = 1; } catch {}
   };
   const run = () => { const p = v.play(); if (p) p.catch(() => { if (isOn()) play.hidden = false; }); };
   const start = () => {
-    play.hidden = true; box.classList.add("on"); hero.classList.add("filming");
+    play.hidden = true; box.classList.remove("ready"); box.classList.add("on"); hero.classList.add("filming");
     v.muted = true; v.preload = "auto";
     if (v.currentTime > 0) v.currentTime = 0;
     run(); last = v.currentTime; still = 0;
@@ -86,12 +86,13 @@ function setupIntro() {
   };
   // 画面のどこかを押せば動き出す。読み込みごと固まっていたら、読み直す
   const wake = () => { if (play.hidden && !v.paused) return; play.hidden = true; still = 0; if (v.error || v.readyState < 3 && v.networkState !== 1 && v.networkState !== 2) v.load(); run(); };
-  v.addEventListener("playing", () => { try { sessionStorage.intro = 1; } catch {} });
-  v.onended = () => close(true);
+  v.addEventListener("error", close); // 読み込めないときは、待たせずにサイトを見せる
+  v.addEventListener("playing", () => { box.classList.add("ready"); try { sessionStorage.intro = 1; } catch {} });
+  v.onended = close;
   v.onclick = play.onclick = wake;
-  $("introSkip").onclick = () => close(false);
-  $("introAgain").onclick = () => { auto = false; scrollTo({ top: 0 }); start(); };
-  if (!seen && !calm) { auto = true; start(); }
+  $("introSkip").onclick = close;
+  $("introAgain").onclick = () => { scrollTo({ top: 0 }); start(); };
+  if (!seen && !calm) start(); else box.classList.remove("on");
 }
 
 // ===== ページ移動（BGMを止めずに中身だけ入れ替え、クレヨンの線で切り替え） =====
