@@ -16,8 +16,10 @@ layout: default
   <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
   <div class="in">
     {% include head-title.html tag="h2" title="新しい記事" %}
+    <div class="with-side"><div>
     {% if site.posts.size > 0 %}{% include post-list.html posts=site.posts limit=3 %}
     <p class="more"><a href="{{ "/blog/" | relative_url }}">記事をすべて見る</a></p>{% else %}{% include none-blog.html %}{% endif %}
+    </div>{% include app-side.html %}</div>
   </div>
 </section>
 {% if site.works.size > 0 %}<section class="c-works">

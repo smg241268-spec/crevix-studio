@@ -1,0 +1,4 @@
+<aside class="app-side"><h2>ユアが作ったアプリ</h2>
+{% include app-ad.html %}
+{% assign ap = site.posts | where: "tag", "アプリ" %}{% if ap.size > 0 %}<h3>アプリの記事</h3>
+<ul>{% for p in ap limit: 5 %}<li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>{% endfor %}</ul>{% endif %}</aside>

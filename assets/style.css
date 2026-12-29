@@ -243,3 +243,19 @@ footer .sns{margin:0 0 8px;justify-content:center}
 main.p-home+footer{--c:var(--lilac)}main.p-blog+footer{--c:var(--sky-pale)}main.p-works+footer{--c:var(--blonde)}main.p-about+footer{--c:var(--lilac)}main.p-contact+footer,main.p-manage+footer{--c:var(--leaf)}
 main.p-blog+footer{background-color:var(--blonde)}
 .post[hidden]{display:none}
+
+/* 自作アプリの広告（ブログの横と、記事の最後） */
+.with-side{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:44px;align-items:start}
+.app-side h2,.app-side h3,.after-post h2{font-family:var(--hand);font-weight:400;font-size:1.3rem;line-height:1.5;margin-bottom:12px}
+.app-side h3{font-size:1.1rem;margin:26px 0 6px}
+.app-side ul{padding-left:1.3em}
+.app-ad{display:block;background:var(--paper);text-decoration:none;line-height:1.7}
+.app-ad img{display:block;width:100%;height:auto;border-radius:9px 9px 0 0}
+.app-ad span{display:block;padding:12px 18px 16px;font-size:.98rem}
+.app-ad b{display:block;font-family:var(--hand);font-weight:400;font-size:1.15rem}
+.after-post{max-width:440px;margin-top:44px}
+.product .banner{display:block;width:100%;height:auto;border-radius:9px;margin-bottom:28px}
+.product .try{text-align:center}
+.product table{width:100%;border-collapse:collapse;line-height:1.7}
+.product th,.product td{padding:10px 8px;border-bottom:2px dashed var(--sky);text-align:left;vertical-align:top}
+@media(max-width:860px){.with-side{grid-template-columns:minmax(0,1fr)}.app-side{max-width:440px}}
