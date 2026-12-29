@@ -55,24 +55,20 @@ function setupContact() {
   };
 }
 
-// トップ動画（assets/intro.mp4 があるときだけ。自動で流れるのは1回、ボタンでいつでも見られます）
+// トップ動画（assets/intro.mp4 があるときだけ。「動画を見る」を押すと流れます）
 let introTimer;
 function setupIntro() {
   const box = $("intro");
   clearInterval(introTimer);
   if (!box) return;
   const v = box.querySelector("video"), play = $("introPlay"), hero = $("top");
-  let seen = false, last = 0, still = 0;
-  try { seen = !!sessionStorage.intro; } catch {}
+  let last = 0, still = 0;
   const isOn = () => box.classList.contains("on");
   const close = () => {
     clearInterval(introTimer); box.classList.remove("on"); hero.classList.remove("filming"); v.pause();
-    try { sessionStorage.intro = 1; } catch {}
   };
   const run = () => { const p = v.play(); if (p) p.catch(() => { if (isOn()) play.hidden = false; }); };
-  const full = v.getAttribute("src"), short = v.dataset.short || full; // 自動で流すのは短い版
-  const start = src => {
-    if (v.getAttribute("src") !== src) v.src = src;
+  const start = () => {
     play.hidden = true; box.classList.remove("ready"); box.classList.add("on"); hero.classList.add("filming");
     v.muted = true; v.preload = "auto";
     if (v.currentTime > 0) v.currentTime = 0;
@@ -89,12 +85,11 @@ function setupIntro() {
   // 画面のどこかを押せば動き出す。読み込みごと固まっていたら、読み直す
   const wake = () => { if (play.hidden && !v.paused) return; play.hidden = true; still = 0; if (v.error || v.readyState < 3 && v.networkState !== 1 && v.networkState !== 2) v.load(); run(); };
   v.addEventListener("error", close); // 読み込めないときは、待たせずにサイトを見せる
-  v.addEventListener("playing", () => { box.classList.add("ready"); try { sessionStorage.intro = 1; } catch {} });
+  v.addEventListener("playing", () => box.classList.add("ready"));
   v.onended = close;
   v.onclick = play.onclick = wake;
   $("introSkip").onclick = close;
-  $("introAgain").onclick = () => { scrollTo({ top: 0 }); start(full); };
-  if (!seen && !calm) start(short); else box.classList.remove("on");
+  $("introAgain").onclick = () => { scrollTo({ top: 0 }); start(); };
 }
 
 // ===== ページ移動（BGMを止めずに中身だけ入れ替え、クレヨンの線で切り替え） =====

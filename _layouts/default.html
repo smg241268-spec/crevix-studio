@@ -26,6 +26,7 @@
 <script src="{{ "/assets/manage.js" | relative_url }}?v={{ site.time | date: "%s" }}" defer></script>{% endif %}
 </head>
 <body>
+{% unless page.nav == "manage" %}{% include loader.html %}{% endunless %}
 {% include defs.html %}
 <header>
   <a href="{{ "/" | relative_url }}" class="brand">Crevix Studio / ユア</a>

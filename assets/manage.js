@@ -208,13 +208,11 @@ function fill(box, items, none, edit) {
 }
 
 // ----- 設定 -----
-let introSha = null, shortSha = null;
-// 動画を替えたり外したりしたら、前の動画から作った短い版も消す
-const dropShort = async () => { if (shortSha) { await del("assets/intro-short.mp4", shortSha, "短いトップ動画を外す"); shortSha = null; } };
+let introSha = null;
 async function loadSettings() {
   const [f, dir] = await Promise.all([api(url("_data/settings.json") + "?ref=" + br), api(url("assets") + "?ref=" + br)]);
   settings = { sha: f.sha, data: JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\s/g, "")), c => c.charCodeAt(0)))) };
-  introSha = dir.find(x => x.name === "intro.mp4")?.sha || null; shortSha = dir.find(x => x.name === "intro-short.mp4")?.sha || null; $("noIntro").hidden = !introSha;
+  introSha = dir.find(x => x.name === "intro.mp4")?.sha || null; $("noIntro").hidden = !introSha;
   const d = settings.data; sf.reset(); sf.elements.profile.value = d.profile; sf.elements.mail.value = d.mail; sf.elements.google.value = d.google || "";
   sf.elements.facts.value = (d.facts || []).map(f => `${f.name}：${f.value}`).join("\n");
   $("snsRows").replaceChildren(...[...d.sns, { name: "", url: "", note: "" }].map(s => { const r = document.createElement("div"); r.className = "sns-row";
@@ -231,11 +229,11 @@ sf.onsubmit = e => { e.preventDefault(); run(async () => {
   d.facts = sf.elements.facts.value.split(/\r?\n/).map(l => l.match(/^\s*([^：:]+)[：:]\s*(.+?)\s*$/)).filter(Boolean).map(m => ({ name: m[1].trim(), value: m[2] }));
   const code = sf.elements.google.value.trim(); d.google = (code.match(/content=["']([^"']+)/) || [, code])[1];
   if (face) { const p = `assets/img/face-${stamp().file}.jpg`; await put(p, await shrink(face), "自己紹介の絵を変更"); d.face = "/" + p; }
-  if (intro) { introSha = await put("assets/intro.mp4", intro, "トップ動画を変更", introSha); await dropShort(); }
+  if (intro) introSha = await put("assets/intro.mp4", intro, "トップ動画を変更", introSha);
   settings.sha = await put("_data/settings.json", JSON.stringify(d, null, 2) + "\n", "設定を変更", settings.sha); settings.data = d;
   await loadSettings(); say("保存しました。1〜2分でサイトに反映されます。");
 }, "保存しています"); };
-$("noIntro").onclick = () => { if (confirm("トップ動画を外しますか？")) run(async () => { await del("assets/intro.mp4", introSha, "トップ動画を外す"); introSha = null; await dropShort(); $("noIntro").hidden = true; say("外しました。1〜2分でサイトに反映されます。"); }, "外しています"); };
+$("noIntro").onclick = () => { if (confirm("トップ動画を外しますか？")) run(async () => { await del("assets/intro.mp4", introSha, "トップ動画を外す"); introSha = null; $("noIntro").hidden = true; say("外しました。1〜2分でサイトに反映されます。"); }, "外しています"); };
 
 // 書きかけの復元
 try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d) { pf.elements.title.value = d.title; pf.elements.tag.value = d.tag; show(d.html); editing.post = d.edit; label(); } } catch {}
