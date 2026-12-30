@@ -376,3 +376,27 @@ main.p-blog+footer,main.p-products+footer{background-color:var(--blonde)}
   .post-cols .toc{position:sticky;top:84px;max-height:calc(100vh - 110px)}
   .post-cols .toc>div{max-height:calc(100vh - 190px);overflow:auto}
 }
+
+/* ===== 手書きの配置：紙の上に机の絵、クレヨンの斜線で区切る ===== */
+:root{--crayons:linear-gradient(90deg,#4a78cf,#8f86dd 35%,#f08a4b 70%,#f0b429);--scr:url(img/scribble.svg) 0 50%/400px 100% repeat-x}
+.hero{background:var(--paper) url(img/desk-doodle.svg) calc(100% - 5vw) 62%/min(47vw,640px) no-repeat}
+.hero::after,.title::before,.title::after,.post small time::after,.prose h2::after{content:"";background:var(--crayons);-webkit-mask:var(--scr);mask:var(--scr)}
+.hero::after{position:absolute;inset:auto 0 5px;height:14px}
+#new>.edge{display:none}
+.title{width:min(560px,46vw);padding:36px 0;top:clamp(84px,14vh,130px)}
+.title>svg{display:none}
+.title::before,.title::after{position:absolute;left:0;width:100%;height:14px}
+.title::before{top:0}.title::after{bottom:0}
+.title h1{font-size:clamp(1.7rem,3.5vw,2.9rem)}
+
+.post small{align-items:center}
+.post h2{font-size:1.16rem}
+.post small time{display:flex;flex:1;align-items:center;gap:10px}
+.post small time::after{flex:1;height:10px}
+.prose h2{border:0;position:relative;padding-bottom:14px}
+.prose h2::after{position:absolute;left:0;right:0;bottom:0;height:10px}
+@media(max-width:900px){
+  .hero{padding:78px 16px calc(min(100vw,560px)*.62 + 18px);background:var(--paper) url(img/desk-doodle.svg) 50% calc(100% - 28px)/min(92vw,500px) no-repeat}
+  .title{width:100%;top:auto;padding:28px 0 32px}
+  .title .btn{white-space:nowrap}
+}
