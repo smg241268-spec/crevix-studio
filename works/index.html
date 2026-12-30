@@ -6,5 +6,6 @@ description: ユアが描いたイラストや、つくったWebサイト・ア�
 ---
 <section class="page c-works"><div class="in">
 {% include head-title.html title="作品" text="描いたもの、つくったものを並べる場所です。" %}
-{% if site.works.size > 0 %}{% include work-list.html limit=1000 %}{% else %}{% include none-works.html %}{% endif %}
+<div class="cols"><div class="col">{% if site.works.size > 0 %}{% include work-list.html limit=1000 %}{% else %}{% include none-works.html %}{% endif %}</div>
+{% include ads.html %}</div>
 </div></section>

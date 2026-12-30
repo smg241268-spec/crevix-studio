@@ -1,7 +1,9 @@
 ---
 layout: default
 ---
-<section class="page c-blog"><article class="in article">
+<section class="page c-blog"><article class="in cols post-cols">
+  {% if page.content contains "<h2" or page.content contains "<h3" %}<details class="toc drawn" id="toc"><summary>目次</summary><div role="navigation" aria-label="目次"></div></details>{% endif %}
+  <div class="col">
   <div class="sheet drawn">
     <p class="meta"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y.%m.%d" }}</time><span>{{ page.tag | escape }}</span></p>
     <h1>{{ page.title | escape }}</h1>
@@ -10,4 +12,6 @@ layout: default
   {% capture su %}{{ page.url | absolute_url }}{% endcapture %}<div class="share"><span>この記事をシェア</span><a class="ghost" href="https://x.com/intent/post?url={{ su | url_encode }}&amp;text={{ page.title | url_encode }}" target="_blank" rel="noopener">Xでポスト</a><a class="ghost" href="https://social-plugins.line.me/lineit/share?url={{ su | url_encode }}" target="_blank" rel="noopener">LINEで送る</a></div>
   {% if site.posts.size > 1 %}<div class="others"><h2>ほかの記事</h2><ul>{% assign n = 0 %}{% for p in site.posts %}{% if p.url != page.url and n < 4 %}{% assign n = n | plus: 1 %}<li><a href="{{ p.url | relative_url }}">{{ p.title | escape }}</a></li>{% endif %}{% endfor %}</ul></div>{% endif %}
   <p class="back"><a href="{{ "/blog/" | relative_url }}">ブログ一覧へ戻る</a></p>
+  </div>
+  {% include ads.html %}
 </article></section>
