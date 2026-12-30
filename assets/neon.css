@@ -66,7 +66,8 @@ nav a[aria-current]{text-decoration:none;box-shadow:0 5px 0 -3px #00ffc4,0 9px 1
 .post h2{font-size:1.1rem;margin:8px 0 6px}
 .post p{font-size:.95rem}
 .post:hover{box-shadow:var(--glow)}
-.thumb{border-radius:0;margin:0;border-bottom:1px solid var(--line);filter:invert(1) hue-rotate(180deg) sepia(.55) hue-rotate(95deg) saturate(2.2)}
+.thumb{border-radius:0;margin:0;border-bottom:1px solid var(--line)}
+img[src*="sekkeisho-start"],img[src*="sekkeisho-banner"]{filter:invert(1) grayscale(1) sepia(1) hue-rotate(98deg) saturate(3) brightness(1.05)}
 
 /* 絵：線だけが光って見えるように反転 */
 .face,.photo img{filter:invert(1) grayscale(1) sepia(1) hue-rotate(98deg) saturate(5) brightness(1.05)}

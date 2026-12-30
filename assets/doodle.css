@@ -1,0 +1,37 @@
+/* ===== ネオンの落書き版（neon.css に重ねる：配色はそのまま、線を手書きに） ===== */
+:root{--hand:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;--wob:255px 18px 225px 16px/16px 225px 18px 255px;--wob2:18px 235px 14px 245px/240px 15px 230px 18px;--scr:url(img/scribble.svg) 0 50%/400px 100% repeat-x}
+h1,h2,h3,.ad b,.toc summary{font-weight:400!important}
+.brand,.title h1{font-family:Orbitron,"Yusei Magic",sans-serif}
+section{background:url(img/doodle-ink-neon.webp) 50% 40px/1100px!important}
+
+/* 枠と線 */
+.drawn::before{inset:-6px;border:20px solid transparent;border-image:url(img/frame-neon.svg) 20 stretch;filter:drop-shadow(0 0 4px #00ffc488)}
+.sheet::after,.facts::after{display:none}
+header::after{height:8px;bottom:-3px;background:url(img/line-neon.svg) 0 0/600px 8px repeat-x}
+.hero::after,.title::before,.title::after,.post small time::after,.prose h2::after,footer::before{background:var(--grad)!important;-webkit-mask:var(--scr);mask:var(--scr);box-shadow:none!important}
+.post small time::after{height:9px}.prose h2::after{height:9px}.title::before,.title::after,.hero::after{height:13px}
+
+/* 見出し：クレヨンの下線 */
+.head :is(h1,h2){font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:0;padding:0;margin:0}
+.head :is(h1,h2)::before,.head :is(h1,h2)::after{display:none}
+.head svg.underline{display:block!important;stroke:#00ffc4;stroke-width:6;filter:drop-shadow(0 0 6px #00ffc4aa);overflow:visible}
+
+/* 絵・カード・ボタン */
+.hero{background-image:url(img/doodle-desk.svg)}
+.post:nth-child(3n+2){transform:rotate(.7deg)}.post:nth-child(3n){transform:rotate(-.6deg)}
+.post{overflow:visible}.thumb{border:0;padding:9px 9px 0}
+.post h2{font-size:1.16rem}.ad b{font-size:1.5rem}.prose h2{font-size:1.5rem}
+.photo{transform:rotate(-2.2deg);box-shadow:none}
+.tape{display:block!important;background:var(--grad);opacity:.75}
+.btn,.ad i{clip-path:none;border-radius:var(--wob);background:url(img/crayon.webp) 0 0/420px,var(--grad)}
+.btn:hover,.ad:hover i{background:url(img/crayon.webp) 0 0/420px,linear-gradient(145deg,#6bff92,#b0fbff)}
+.btn.drawn::before{display:none}
+.ghost,.filters button,.tabs button,.tools button,.row button,input,select{border-width:2px;border-radius:var(--wob)!important}
+textarea{border-width:2px;border-radius:var(--wob2)!important}
+.toc a::before{border-radius:50% 45% 55% 48%;transform:none}.toc a.now{border-radius:10px 4px 12px 5px}
+.facts dl div{border-bottom:2px dashed #0d6b55}
+
+/* フッター：光る文房具 */
+footer{background:url(img/doodle-row-neon.webp) 50% 100%/760px repeat-x!important;padding-bottom:150px!important}
+@media(max-width:900px){.hero{background-image:url(img/doodle-desk.svg)}}
+@media(max-width:760px){section{background-size:760px!important}footer{background-size:640px!important}}
