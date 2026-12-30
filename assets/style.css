@@ -309,3 +309,64 @@ body:has(.product) .side-ad,body:has(.filming) .side-ad{display:none}
 @keyframes ld-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes ld-pen{0%{transform:none}22%{transform:translate(51px,-4px) rotate(5deg)}43%{transform:translate(100px,1px) rotate(-3deg)}64%{transform:translate(149px,-4px) rotate(4deg)}82%{transform:translate(192px,-3px)}to{transform:translate(234px,-6px)}}
 @keyframes ld-petal{to{transform:translate(-50px,105vh) rotate(420deg)}}
+
+
+/* ===== スマホ・タブレット（ここより上のパソコン用の指定を上書きします） ===== */
+.menu-btn{display:none}
+@media(max-width:900px){
+  /* ヘッダーは1行。メニューは右上のボタンで開く */
+  .js header{flex-wrap:nowrap;gap:8px;padding:4px 8px 7px 16px}
+  .js .brand{min-width:0;overflow:hidden;text-overflow:ellipsis;line-height:44px}
+  .js .menu-btn{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;background:none;border-radius:var(--wob);cursor:pointer}
+  .menu-btn svg{width:28px;height:24px}
+  .menu-btn[aria-expanded=true]{background:var(--blonde)}
+  .js nav{display:none;position:absolute;top:100%;left:0;right:0;width:auto;padding:6px 16px 14px;background:var(--paper);border-bottom:3px solid var(--ink);max-height:calc(100vh - 56px);overflow:auto}
+  .js header:has(.menu-btn[aria-expanded=true]) nav{display:block}
+  .js nav a{display:block;padding:9px 8px;font-size:1.1rem;border-bottom:2px dashed var(--sky-pale)}
+  .js nav a:last-child{border-bottom:0}
+  html.js{scroll-padding-top:66px}
+  .js .page{padding-top:58px}
+  .js .tools{top:55px}
+
+  /* トップ：文字の量に合わせて高さが伸びる */
+  .hero{height:auto;min-height:0;padding:76px 14px 170px}
+  .title{position:relative;left:auto;top:auto;width:min(560px,100%)}
+  .title h1{word-break:keep-all}
+  .title .btn{margin-right:12px}.title .ghost{margin:8px 0 0}
+
+  /* 指で押しやすい大きさ */
+  .js .bgm{min-height:36px;line-height:1.7}
+  a,button{-webkit-tap-highlight-color:transparent}
+  .ghost,.filters button,.tabs button,.tools button,.row button{min-height:44px}
+  .more a,.back a,.others li a,.product-card .links a:not(.btn){display:inline-block;padding:8px 0}
+  .sns a{min-height:44px}
+
+  /* 下の広告は1行の細い帯にして、本文を隠しすぎない */
+  .side-ad img{width:78px}
+  .side-ad span{font-size:0;padding:4px 48px 4px 12px}
+  .side-ad b{font-size:1rem}
+  .side-ad i{display:block;font-size:.78rem}
+  #sideAdClose{width:44px}
+
+  /* フッターはSNSの数に合わせて伸びる */
+  footer{height:auto;min-height:190px;padding:0 12px 130px}
+  body:not(:has(.product,.p-manage)):has(.side-ad:not([hidden])) footer{height:auto;padding-bottom:190px}
+  footer p{width:fit-content;margin-inline:auto!important}
+}
+@media(max-width:760px){
+  .js .brand{font-size:1.05rem}
+  .js .bgm{min-width:0;padding:0 10px;font-size:.8rem}
+  .title{padding:30px 28px 34px}
+  .title h1{font-size:clamp(1.4rem,7vw,1.8rem)}
+  .in,.p-about .in{padding-bottom:64px}
+  .posts,.works{grid-template-columns:minmax(0,1fr);gap:20px}
+  .post{max-width:none}
+  .teaser h2{font-size:1.3rem;word-break:keep-all}
+  .p-about .side .photo{max-width:230px}
+  .side .sns{margin-top:22px}
+  form{padding:22px 18px 26px}
+  #mailForm .btn{width:100%;min-height:48px}
+  .sns{gap:12px 10px}
+  .sns a{padding:3px 13px;gap:7px;font-size:.88rem}
+  .share span{width:100%}
+}

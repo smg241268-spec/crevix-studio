@@ -30,7 +30,7 @@
 {% include defs.html %}
 <header>
   <a href="{{ "/" | relative_url }}" class="brand">Crevix Studio / ユア</a>
-  <nav aria-label="メニュー">
+  <nav id="menu" aria-label="メニュー">
     <a href="{{ "/blog/" | relative_url }}"{% if page.nav == "blog" %} aria-current="page"{% endif %}>ブログ</a>
     <a href="{{ "/works/" | relative_url }}"{% if page.nav == "works" %} aria-current="page"{% endif %}>作品</a>
     <a href="{{ "/products/" | relative_url }}"{% if page.nav == "products" %} aria-current="page"{% endif %}>製品一覧</a>
@@ -38,6 +38,7 @@
     <a href="{{ "/contact/" | relative_url }}"{% if page.nav == "contact" %} aria-current="page"{% endif %}>お問い合わせ</a>
   </nav>
   {% assign b = site.data.settings.bgm %}<button id="bgmToggle" class="bgm drawn" type="button" aria-pressed="false" data-file="{{ b.file | prepend: "/assets/" | relative_url }}" data-start="{{ b.start }}" data-length="{{ b.length }}" data-volume="{{ b.volume }}">BGM OFF</button>
+  <button id="menuToggle" class="menu-btn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="menu"><svg class="pen" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 5C11 3 19 6 27 4"/><path d="M3 13C10 15 20 11 27 13"/><path d="M3 22C12 20 18 23 27 21"/></svg></button>
 </header>
 <main class="p-{{ page.nav | default: "home" }}">
 {{ content }}
