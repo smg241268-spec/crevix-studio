@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 410" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00ff42"/><stop offset="1" stop-color="#4cf5ff"/></linearGradient><filter id="b" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs><g stroke="#00ffc4" stroke-width="5" opacity=".38" filter="url(#b)"><path d="M20 372H620M60 384H580M130 394H510"/>
+<path d="M214 330l-18-190q-1-10 9-11l236-6q10 0 10 10l6 194z"/><path d="M212 146l222-6 6 172-212 4z"/>
+<path d="M214 330l243-3 40 38q3 7-6 7H186q-9 0-6-7z"/><path d="M222 340h226M214 349h250M206 358h276M300 366h70"/>
+<path d="M150 372l-14-122 26-4 14 126M136 270l26-4M108 372V236h26l2 136M84 372V262h24M108 256h26M84 280h24"/>
+<path d="M530 372l-8-66h62l-8 66M534 306l-10-66 8-14 8 12 6 68M556 306l4-82 8-10 7 11-5 81M524 320h58"/>
+<path d="M40 372l18-74 78 0"/>
+<path d="M262 292c40 4 60-30 80-62s46-50 70-44M262 292l-14 12M342 230l-22-22M342 230l20 24M412 186l10 4"/><circle cx="342" cy="230" r="6"/><circle cx="320" cy="207" r="4"/><circle cx="363" cy="255" r="4"/><path d="M256 298h12v12h-12zM406 180h12v12h-12z"/>
+<path d="M236 168h60M236 180h40M380 280h46M396 292h30"/></g><g stroke="url(#g)" stroke-width="2"><path d="M20 372H620M60 384H580M130 394H510"/>
+<path d="M214 330l-18-190q-1-10 9-11l236-6q10 0 10 10l6 194z"/><path d="M212 146l222-6 6 172-212 4z"/>
+<path d="M214 330l243-3 40 38q3 7-6 7H186q-9 0-6-7z"/><path d="M222 340h226M214 349h250M206 358h276M300 366h70"/>
+<path d="M150 372l-14-122 26-4 14 126M136 270l26-4M108 372V236h26l2 136M84 372V262h24M108 256h26M84 280h24"/>
+<path d="M530 372l-8-66h62l-8 66M534 306l-10-66 8-14 8 12 6 68M556 306l4-82 8-10 7 11-5 81M524 320h58"/>
+<path d="M40 372l18-74 78 0"/>
+<path d="M262 292c40 4 60-30 80-62s46-50 70-44M262 292l-14 12M342 230l-22-22M342 230l20 24M412 186l10 4"/><circle cx="342" cy="230" r="6"/><circle cx="320" cy="207" r="4"/><circle cx="363" cy="255" r="4"/><path d="M256 298h12v12h-12zM406 180h12v12h-12z"/>
+<path d="M236 168h60M236 180h40M380 280h46M396 292h30"/></g></svg>

@@ -1,0 +1,132 @@
+/* ===== ネオン版の試作（style.css に重ねる見た目だけの指定。外せば手書き版に戻ります） ===== */
+:root{
+  color-scheme:dark;
+  --paper:#010605; --ink:#c4ffe9; --ink-soft:#5fd9b4; --sky:#00d9c0; --sky-pale:#063a30; --blonde:#0a4d3b; --lilac:#000; --leaf:#000; --orange:#00ffc4; --violet:#0d6b55;
+  --grad:linear-gradient(145deg,#00ff42,#4cf5ff); --line:#00ff7b; --glow:0 0 10px 1px #00ffc466;
+  --hatch:repeating-linear-gradient(125deg,#000 0 5px,#0000 5px 10px);
+  --hand:Orbitron,"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  --body:Lato,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --wob:0; --wob2:0;
+}
+body{background:#000;font-weight:400;position:relative}
+/* 奥でぼんやり光る線 */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;filter:blur(5px);
+  background:radial-gradient(circle at 128% 40%,#0000 69.2%,#00ffc42e 69.6% 70%,#0000 70.5%),linear-gradient(58deg,#0000 38%,#00ffc41c 39% 41.5%,#0000 42.5%),linear-gradient(-52deg,#0000 30%,#00ffc414 30.6% 32%,#0000 32.8%)}
+::selection{background:#00ff7b;color:#000}
+.pen{stroke:var(--line);stroke-width:2}.pen [fill]{fill:#010605}
+section{background:none!important}
+.edge,.head svg.underline,.title>svg,.tape,.petals,#loader i{display:none!important}
+
+/* 文字のグラデーション */
+.brand,.title h1,.head :is(h1,h2),.sheet h1,.post h2,.teaser h2,.me h2,.facts h3,.product-card h2,.direct h2,.others h2,.prose :is(h2,h3),.ad b,.none h3,.toc summary,.panel h2,nav a{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3,.brand,.ad b,.toc summary{font-weight:700!important}
+
+/* 枠：細い光る線と、切り落とした角 */
+.drawn{border-radius:0!important}
+.drawn::before{inset:0;z-index:1;border:1px solid;border-image:var(--grad) 1}
+.sheet,.facts,.post,.ad,.toc,form,.panel,.product-card,.photo{background:#010605e6}
+.post,.post:nth-child(n){transform:none}
+
+/* ヘッダー */
+header{background:#000}
+header::after{height:4px;bottom:0;background:linear-gradient(#00ff7b,#4cf5ff) 0 0/100% 1px no-repeat,linear-gradient(90deg,#00ff42,#4cf5ff) 0 100%/100% 1px no-repeat}
+.brand{letter-spacing:.08em}
+nav a:hover{text-decoration:none;filter:brightness(1.5)}
+nav a[aria-current]{text-decoration:none;box-shadow:0 5px 0 -3px #00ffc4,0 9px 10px -4px #00ffc4}
+.bgm{font-family:var(--hand);font-size:.8rem;color:#00ffa0;min-height:36px}
+.bgm[aria-pressed=true]{background:var(--grad);color:#000}
+
+/* トップ */
+.hero{background:url(img/neon-desk.svg) calc(100% - 5vw) 62%/min(47vw,640px) no-repeat}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:12px;background:var(--hatch),var(--grad)}
+.title{width:min(560px,46vw);padding:34px 0;top:clamp(84px,14vh,130px)}
+.title::before,.title::after{content:"";position:absolute;left:0;width:100%;height:9px;background:var(--hatch),var(--grad)}
+.title::before{top:0;box-shadow:0 14px 0 -4px #000}.title::after{bottom:0}
+.title h1{font-size:clamp(1.5rem,3.1vw,2.5rem);letter-spacing:.08em;filter:drop-shadow(0 0 9px #00ffc466)}
+
+/* ボタン */
+.btn{background:var(--grad);color:#000;font-weight:700;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.btn.drawn::before{display:none}
+.btn:hover,.ad:hover i{background:linear-gradient(145deg,#6bff92,#b0fbff)}
+.ghost,.filters button,.tabs button,.tools button,.row button{background:#000;border:1px solid var(--line);color:#00ffa0}
+.ghost:hover,.filters button:hover{background:#063a30;box-shadow:var(--glow)}
+.filters button[aria-pressed=true],.tabs button[aria-pressed=true]{background:var(--grad);color:#000;font-weight:700}
+
+/* 見出し：斜めの札 */
+.head :is(h1,h2){font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:.08em;padding:9px 26px 9px 24px;margin:4px 0 14px;filter:drop-shadow(0 0 6px #00ffc444)}
+.head :is(h1,h2)::before{content:"";position:absolute;inset:0;border:1px solid var(--line);border-right:0;box-shadow:inset 7px 0 0 -1px #000,inset 8px 0 0 -1px var(--line)}
+.head :is(h1,h2)::after{content:"";position:absolute;top:0;bottom:0;left:100%;width:64px;transform:skewX(35deg);transform-origin:0 0;border:1px solid var(--line);border-width:1px 1px 1px 1px;background:linear-gradient(90deg,#0000 19px,var(--line) 19px 20px,#000 20px 25px,var(--line) 25px 26px,#0000 26px 44px,var(--line) 44px 45px,#000 45px 50px,var(--line) 50px 51px,#0000 51px)}
+
+/* 記事カード */
+.post{padding:0 0 16px;overflow:hidden}
+.post>:not(.thumb){padding-inline:18px}
+.post small{align-items:center;padding-top:14px;color:#00e5a8}
+.post small time{display:flex;flex:1;align-items:center;gap:10px}
+.post small time::after{content:"";flex:1;height:6px;background:var(--hatch),var(--grad)}
+.post h2{font-size:1.1rem;margin:8px 0 6px}
+.post p{font-size:.95rem}
+.post:hover{box-shadow:var(--glow)}
+.thumb{border-radius:0;margin:0;border-bottom:1px solid var(--line);filter:invert(1) hue-rotate(180deg) sepia(.55) hue-rotate(95deg) saturate(2.2)}
+
+/* 絵：線だけが光って見えるように反転 */
+.face,.photo img{filter:invert(1) grayscale(1) sepia(1) hue-rotate(98deg) saturate(5) brightness(1.05)}
+.face{border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:180px;background:#000}
+.photo{transform:none;padding:10px;box-shadow:var(--glow)}
+.motion .photo{animation:none}
+
+/* 記事：左右に縦のレール */
+.sheet::after,.facts::after{content:"";position:absolute;inset:0 -9px;border:1px solid;border-image:linear-gradient(#00ff42,#4cf5ff) 1;border-width:0 1px;pointer-events:none;opacity:.75}
+.prose{color:#c4ffe9}
+.prose h2{border:0;font-size:1.35rem;padding-bottom:12px;position:relative}
+.prose h2::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--hatch),var(--grad)}
+.prose a,.direct a,.others a,.more a,.back a,.product-card .links a:not(.btn){color:#4cf5ff}
+.prose pre{background:#03130f;color:#c4ffe9;border:1px solid var(--violet)}
+.product .banner,.product-card img{border-radius:0}
+
+/* 目次・広告 */
+.toc a::before{border-radius:0;transform:skewX(-25deg);background:var(--grad)}
+.toc a{border-radius:0}.toc a:hover{text-decoration:none;color:#fff}
+.toc a.now{background:#0a4d3b;color:#fff}
+.toc summary::marker{color:#00ff7b}
+.ad small{color:#00e5a8}.ad b{font-size:1.3rem}
+.ad i{background:var(--grad);color:#000;font-weight:700}
+.ad:hover{box-shadow:var(--glow)}
+
+/* フォーム・一覧 */
+input,select,textarea{background:#000;border:1px solid var(--line)}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:var(--glow)}
+.facts dl div{border-bottom:1px solid #0d6b55}
+.ico{fill:#00ffa0}.sns a{background:#000;color:#00ffa0}
+#say{background:#063a30}
+
+/* フッター */
+footer{background:none!important;height:auto;padding:10px 16px 46px}
+footer::before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--hatch),var(--grad)}
+footer p{background:none}
+
+/* 動画・ローディング */
+#intro{background:#000}.loading{background:#000;border:1px solid var(--line)}
+#loader b{letter-spacing:.06em}#loader svg [fill]{fill:#010605}#loader svg{stroke:var(--line)}
+#wipe path:nth-child(n){stroke:#00ffc4}
+
+@media(max-width:900px){
+  .js nav{border-bottom:1px solid var(--line);background:#000}
+  .js nav a{border-bottom:1px solid #0d6b55}
+  .js nav a[aria-current]{box-shadow:inset 3px 0 #00ff7b;padding-left:16px}
+  .menu-btn[aria-expanded=true]{background:#0a4d3b}
+  .hero{padding:78px 16px calc(min(100vw,560px)*.62 + 14px);background:url(img/neon-desk.svg) 50% calc(100% - 26px)/min(92vw,500px) no-repeat}
+  .title{width:100%;top:auto;padding:28px 0 30px}
+  .title .btn{white-space:nowrap}
+  footer,body:not(:has(.product,.p-manage)):has(.side-ad) footer{padding-bottom:46px;min-height:0}
+  .toc a,.toc summary{min-height:40px}
+}
+@media(max-width:760px){
+  .title h1{font-size:clamp(1.2rem,5.6vw,1.6rem)}
+  .face{width:112px}
+  .js .brand{font-size:.95rem;letter-spacing:.03em}
+  .js .bgm{font-size:.7rem}
+  .sheet::after,.facts::after{inset:0 -6px}
+}
+.prose a.btn,.product-card a.btn{color:#000;text-decoration:none}
+.none .pen path{stroke:var(--line)}
+@media(max-width:360px){.js .brand{font-size:.8rem}}
