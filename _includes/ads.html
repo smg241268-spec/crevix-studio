@@ -1,0 +1,4 @@
+{% comment %} 右の広告。増やすときは _data/ads.json に足します（よそのサイトの広告は label を「広告」に） {% endcomment %}<aside class="ads" aria-label="おすすめ">{% for a in site.data.ads %}<a class="ad drawn" href="{{ a.url | relative_url }}"{% if a.url contains "://" %} target="_blank" rel="noopener sponsored"{% endif %}>
+  <small>{{ a.label | escape }}</small><b>{{ a.title | escape | newline_to_br }}</b>
+  {% if a.image %}<img src="{{ a.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  <span>{{ a.text | escape | newline_to_br }}</span><i>{{ a.button | escape }} →</i></a>{% endfor %}</aside>

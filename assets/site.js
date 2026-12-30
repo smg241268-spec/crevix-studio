@@ -13,7 +13,7 @@ function setup() {
     el.querySelectorAll("path,circle").forEach(p => p.setAttribute("pathLength", 1));
     seer.observe(el);
   });
-  setupFilters(); setupContact(); setupIntro();
+  setupFilters(); setupContact(); setupIntro(); setupToc();
 }
 
 // ブログのタグしぼりこみ
@@ -32,6 +32,32 @@ function setupFilters() {
     };
     box.append(b);
   });
+}
+
+// 記事の目次（本文の見出しから自動で作ります。今読んでいる見出しに色がつきます）
+let tocSeer;
+function setupToc() {
+  if (tocSeer) tocSeer.disconnect();
+  const box = $("toc");
+  if (!box) return;
+  const heads = [...document.querySelectorAll(".prose h2,.prose h3")].filter(h => h.textContent.trim());
+  if (!heads.length) return box.remove();
+  const list = document.createElement("ul"), links = new Map();
+  heads.forEach((h, i) => {
+    h.id = h.id || `h-${i + 1}`; h.tabIndex = -1;
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = `#${h.id}`; a.textContent = h.textContent.trim();
+    a.onclick = e => { e.preventDefault(); if (!wide.matches) box.open = false; h.scrollIntoView(); h.focus({ preventScroll: true }); };
+    if (h.tagName === "H3") li.className = "sub";
+    li.append(a); list.append(li); links.set(h, a);
+  });
+  box.lastElementChild.replaceChildren(list);
+  const wide = matchMedia("(min-width:1180px)");
+  box.open = wide.matches;
+  tocSeer = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach((a, h) => a.classList.toggle("now", h === e.target));
+  }), { rootMargin: "-60px 0px -65% 0px" });
+  heads.forEach(h => tocSeer.observe(h));
 }
 
 // お問い合わせ（入力内容をメールアプリに渡します）
@@ -141,13 +167,6 @@ document.addEventListener("click", e => {
 addEventListener("keydown", e => {
   if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
 });
-
-// ===== スマホの下の広告（×で閉じたら、そのタブでは出さない） =====
-const ad = $("sideAd");
-if (ad) {
-  try { ad.hidden = !!sessionStorage.adClosed && innerWidth < 1000; } catch {}
-  $("sideAdClose").onclick = () => { ad.hidden = true; try { sessionStorage.adClosed = 1; } catch {} };
-}
 
 // ===== BGM =====
 const btn = $("bgmToggle"), B = { file: btn.dataset.file, start: +btn.dataset.start, length: +btn.dataset.length, volume: +btn.dataset.volume };
