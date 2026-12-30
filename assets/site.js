@@ -131,6 +131,17 @@ document.addEventListener("click", e => {
 });
 addEventListener("popstate", () => go(location.href, false));
 
+// ===== スマホのメニュー（リンクや外側を押す、Escキーで閉じる） =====
+const menuBtn = $("menuToggle");
+const setMenu = open => menuBtn.setAttribute("aria-expanded", open);
+menuBtn.onclick = () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true");
+document.addEventListener("click", e => {
+  if (!e.target.closest("#menuToggle") && (e.target.closest("a") || !e.target.closest("#menu"))) setMenu(false);
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") { setMenu(false); menuBtn.focus(); }
+});
+
 // ===== スマホの下の広告（×で閉じたら、そのタブでは出さない） =====
 const ad = $("sideAd");
 if (ad) {
